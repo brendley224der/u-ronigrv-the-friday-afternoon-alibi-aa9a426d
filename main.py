@@ -10,11 +10,17 @@ run writes byte-identical output.
 
 import os
 
+# The gate allows 1 to 160 characters of UTF-8 text; keep the line inside
+# it with room to spare, and fail loudly instead of shipping an invalid one.
+MAX_CHARS = 160
+
 LINE = (
     "I deleted the production database at 4:47 PM on a Friday, so I have "
     "scheduled the recovery for Monday and my apology for whenever you "
     "stop shouting."
 )
+
+assert 1 <= len(LINE) <= MAX_CHARS, "entry line outside the 1-160 char gate"
 
 
 def main():
